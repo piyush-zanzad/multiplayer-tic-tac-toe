@@ -1,31 +1,51 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Tic‑Tac‑Toe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic-Tac-Toe</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="menu">
-    <button id="join-random">Join Random Room</button>
-    <button id="create-room">Create Custom Room</button>
-    <button id="join-room">Join Custom Room</button>
-    <div id="room-div" style="display:none;">
-      <input id="room-code" placeholder="Room code"/>
-      <button id="room-submit">Go</button>
-    </div>
-    <div id="created-div" style="display:none;">Room code: <span id="created-code"></span></div>
-  </div>
+  <main class="app">
+    <section class="menu" aria-label="Game lobby">
+      <h1 class="title">Tic-Tac-Toe</h1>
+      <p class="subtitle">Play live with a friend or a random opponent</p>
 
-  <div class="game hidden">
-    <h2>You are <span id="my-symbol"></span></h2>
-    <div class="board" id="board"></div>
-    <div class="status" id="status"></div>
-    <div class="controls hidden">
-      <button id="replay">Replay</button>
-      <button id="exit">Exit</button>
-    </div>
-  </div>
+      <div class="menu-actions">
+        <button id="join-random" type="button">Join Random Room</button>
+        <button id="create-room" type="button">Create Custom Room</button>
+        <button id="join-room" type="button" class="btn-secondary">Join Custom Room</button>
+      </div>
+
+      <div id="room-div" class="room-input-group hidden">
+        <label for="room-code" class="sr-only">Room code</label>
+        <input id="room-code" type="text" placeholder="Enter room code" autocomplete="off" />
+        <button id="room-submit" type="button">Go</button>
+      </div>
+
+      <div id="created-div" class="created-box hidden">
+        <span>Room code: <strong id="created-code"></strong></span>
+        <button id="copy-code" type="button" class="btn-secondary btn-sm">Copy</button>
+      </div>
+
+      <p id="menu-status" class="menu-status" aria-live="polite"></p>
+    </section>
+
+    <section class="game hidden" aria-label="Game board">
+      <div class="game-header">
+        <h2>You are <span id="my-symbol" class="symbol-badge"></span></h2>
+        <div class="status" id="status" aria-live="polite"></div>
+      </div>
+
+      <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe board"></div>
+
+      <div class="controls hidden">
+        <button id="replay" type="button">Replay</button>
+        <button id="exit" type="button" class="btn-secondary">Exit</button>
+      </div>
+    </section>
+  </main>
 
   <script src="app.js"></script>
 </body>
