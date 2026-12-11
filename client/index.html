@@ -4,47 +4,145 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tic-Tac-Toe</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="app">
-    <section class="menu" aria-label="Game lobby">
-      <h1 class="title">Tic-Tac-Toe</h1>
-      <p class="subtitle">Play live with a friend or a random opponent</p>
+    <div class="shell">
+      <header class="topbar">
+        <div class="connection-pill" id="connection-pill" data-state="connecting">
+          <span class="connection-dot" aria-hidden="true"></span>
+          <span id="connection-label">Connecting</span>
+        </div>
 
-      <div class="menu-actions">
-        <button id="join-random" type="button">Join Random Room</button>
-        <button id="create-room" type="button">Create Custom Room</button>
-        <button id="join-room" type="button" class="btn-secondary">Join Custom Room</button>
-      </div>
+        <button
+          id="theme-toggle"
+          type="button"
+          class="icon-btn"
+          aria-label="Toggle color theme"
+          title="Toggle color theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </header>
 
-      <div id="room-div" class="room-input-group hidden">
-        <label for="room-code" class="sr-only">Room code</label>
-        <input id="room-code" type="text" placeholder="Enter room code" autocomplete="off" />
-        <button id="room-submit" type="button">Go</button>
-      </div>
+      <section class="card menu" aria-label="Game lobby">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M5 5l5 5M10 5L5 10" class="mark-x" />
+              <circle cx="16.5" cy="16.5" r="3" class="mark-o" />
+              <path d="M14 7.5h5M7.5 14v5" opacity="0.25" />
+            </svg>
+          </div>
+          <h1 class="title">Tic-Tac-Toe</h1>
+          <p class="subtitle">Real-time 1v1 matches, zero clutter.</p>
+        </div>
 
-      <div id="created-div" class="created-box hidden">
-        <span>Room code: <strong id="created-code"></strong></span>
-        <button id="copy-code" type="button" class="btn-secondary btn-sm">Copy</button>
-      </div>
+        <div class="menu-actions">
+          <button id="join-random" type="button" class="btn btn-primary btn-full">
+            <span>Quick Match</span>
+            <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10h12M11 5l5 5-5 5" />
+            </svg>
+          </button>
 
-      <p id="menu-status" class="menu-status" aria-live="polite"></p>
-    </section>
+          <div class="action-grid">
+            <button id="create-room" type="button" class="btn btn-secondary">Create Room</button>
+            <button id="join-room" type="button" class="btn btn-secondary">Join with Code</button>
+          </div>
+        </div>
 
-    <section class="game hidden" aria-label="Game board">
-      <div class="game-header">
-        <h2>You are <span id="my-symbol" class="symbol-badge"></span></h2>
-        <div class="status" id="status" aria-live="polite"></div>
-      </div>
+        <div id="room-div" class="panel-reveal hidden">
+          <div class="room-input-group">
+            <label for="room-code" class="sr-only">Room code</label>
+            <input
+              id="room-code"
+              type="text"
+              placeholder="Enter room code"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+            />
+            <button id="room-submit" type="button" class="btn btn-primary btn-sm">Join</button>
+          </div>
+        </div>
 
-      <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe board"></div>
+        <div id="created-div" class="panel-reveal hidden">
+          <div class="created-box">
+            <div class="created-meta">
+              <span class="created-label">Room code</span>
+              <strong id="created-code"></strong>
+            </div>
+            <button id="copy-code" type="button" class="btn btn-ghost btn-sm">Copy</button>
+          </div>
+        </div>
 
-      <div class="controls hidden">
-        <button id="replay" type="button">Replay</button>
-        <button id="exit" type="button" class="btn-secondary">Exit</button>
-      </div>
-    </section>
+        <p id="menu-status" class="menu-status" aria-live="polite"></p>
+      </section>
+
+      <section class="card game hidden" aria-label="Game board">
+        <div class="game-top">
+          <div class="players-strip" aria-label="Players">
+            <div class="player-chip" id="chip-you">
+              <span class="chip-mark" id="my-symbol"></span>
+              <span class="chip-label">You</span>
+            </div>
+            <span class="vs-divider" aria-hidden="true">vs</span>
+            <div class="player-chip" id="chip-opp">
+              <span class="chip-mark" id="opp-symbol"></span>
+              <span class="chip-label">Opponent</span>
+            </div>
+          </div>
+
+          <button id="leave-early" type="button" class="btn btn-ghost btn-xs" title="Leave match">
+            Leave
+          </button>
+        </div>
+
+        <div class="status-row">
+          <div class="status" id="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status-text"></span>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe board"></div>
+        </div>
+
+        <div class="scoreboard" aria-label="Session score">
+          <div class="score-item">
+            <span class="score-label">You</span>
+            <span class="score-value" id="score-you">0</span>
+          </div>
+          <div class="score-sep" aria-hidden="true"></div>
+          <div class="score-item">
+            <span class="score-label">Draws</span>
+            <span class="score-value" id="score-draw">0</span>
+          </div>
+          <div class="score-sep" aria-hidden="true"></div>
+          <div class="score-item">
+            <span class="score-label">Opponent</span>
+            <span class="score-value" id="score-opp">0</span>
+          </div>
+        </div>
+
+        <div class="controls hidden">
+          <button id="replay" type="button" class="btn btn-primary">Play Again</button>
+          <button id="exit" type="button" class="btn btn-secondary">Lobby</button>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script src="app.js"></script>
